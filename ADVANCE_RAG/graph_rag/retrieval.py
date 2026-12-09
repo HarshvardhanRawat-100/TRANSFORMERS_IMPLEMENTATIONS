@@ -69,3 +69,15 @@ cypher_chain = GraphCypherQAChain.from_llm(
     cypher_prompt=_cypher_prompt,
 )
 
+# each question requires chaining 2+ relationships — this is what Graph RAG excels at
+multi_hop_queries = [
+    "What product was released by the organisation whose board Elon Musk left?",
+    "At which organisation is Elon Musk's partner Shivon Zilis a director?",
+    "In which city is the solar energy company that Tesla acquired headquartered?",
+]
+
+for q in multi_hop_queries:
+    print(f"\nQ: {q}")
+    response = cypher_chain.invoke({"query": q})
+    print(f"A: {response['result']}")
+    print("-" * 60)
