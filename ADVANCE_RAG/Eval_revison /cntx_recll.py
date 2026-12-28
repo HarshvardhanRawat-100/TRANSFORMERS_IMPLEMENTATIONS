@@ -1,22 +1,21 @@
 import os
 import asyncio
-
+from dotenv import load_dotenv
 from google import genai
 from ragas.llms import llm_factory
 from ragas.metrics.collections import ContextRecall
 
+load_dotenv()
 
 async def main():
-
-    # Gemini API key
     client = genai.Client(
-        api_key=os.getenv("GEMINI_API_KEY_4")
+    api_key=os.getenv("GOOGLE_API_KEY_4")
     )
 
-    # Initialize Gemini LLM
     llm = llm_factory(
-        "gemini-3.5-flash",
-        client=client
+    "gemini-3.5-flash",
+    provider="google",
+    client=client
     )
 
     # Initialize Context Recall scorer
@@ -26,7 +25,7 @@ async def main():
     result = await scorer.ascore(
         user_input="What are the symptoms and causes of Type 2 diabetes?",
 
-        retrieved_context=[
+        retrieved_contexts=[
             "Type 2 diabetes symptoms include frequent urination and excessive thirst.",
             "People with Type 2 diabetes often experience fatigue and blurred vision."
         ],
