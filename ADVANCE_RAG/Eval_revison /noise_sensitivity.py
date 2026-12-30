@@ -19,7 +19,7 @@ async def main():
     )
 
     # Initialize Context Recall scorer
-    scorer = noise_sensitivity(llm=llm)
+    scorer = NoiseSensitivity(llm=llm)
 
     # Example 2 : Response stays grounded in the reference despite noisy contexts
 # The Louvre and French culture contexts are completely ignored by the response
